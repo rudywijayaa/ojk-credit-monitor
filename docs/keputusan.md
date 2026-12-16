@@ -55,7 +55,20 @@ Keputusan terkait:
 - TWP90 2026 hanya dalam persen. Saat parsing, nilai dibagi 100 agar konsisten dengan data 2022–2025 yang disimpan sebagai desimal.
 - Syariah dan konvensional dianalisis terpisah sampai ada keputusan segmen.
 
-## D-16: Angka DKI Desember 2025 belum dicocokkan dengan portal 2026
-Angka DKI Desember 2025 dari data kita (11,58% gabungan) jauh di atas angka DKI 2026: konvensional 0,86% dan syariah 6,60% pada Oktober 2026. Ada tiga kemungkinan: TWP90 DKI memang pulih, ada perubahan definisi atau cakupan di 2026, atau ada kesalahan di data 2025 kita. Sampai dicek, angka DKI tidak dipakai di laporan atau publikasi.
+## D-16: Angka TWP90 2026 belum sebanding dengan 2025
+TWP 90 - DATI1 di Portal Data 2026 adalah pangsa macet provinsi terhadap outstanding nasional, bukan rasio provinsi. Hal ini sudah diuji: selisihnya kurang dari 0,01 poin untuk semua provinsi dan bulan, kecuali konvensional April 2026.
 
-Langkah pengecekan: unduh TWP90 DKI November dan Desember 2025 dari portal OJK (konvensional dan syariah), lalu bandingkan dengan 11,56% dan 11,58%.
+Rasio provinsi (macet provinsi dibagi outstanding provinsi) hanya bisa dihitung dari data kualitas per DATI1. Seri 2025 dari Tabel 9 format lama memakai rasio provinsi, jadi kedua seri tidak sebanding secara langsung.
+
+Konsekuensinya, angka DKI 2025 (11,58%) dan angka DKI 2026 (sekitar 3,3% gabungan untuk Januari, dari kategori macet) tidak dibandingkan sebagai tren. Penurunannya belum dijelaskan dan perlu dicek ke pengumuman resmi OJK.
+
+April 2026 konvensional tidak konsisten: jumlah pangsa provinsi 6,61% tidak sama dengan macet nasional 3,34%. Nilai itu tidak dipakai.
+
+## D-17: Cakupan analisis utama sampai Desember 2025
+Analisis utama, dashboard, dan laporan memakai Desember 2021 sampai Desember 2025. Data Januari sampai Oktober 2026 tetap disimpan di `data/raw` sebagai lampiran terpisah dan tidak masuk `lpbbti_latest.csv`.
+
+Alasannya ada tiga: tidak ada bulan overlap yang bisa dibandingkan dengan definisi yang sama, definisi TWP90 2026 berbeda dari 2025, dan ada satu bulan yang tidak konsisten.
+
+Cakupan 48 bulan sudah cukup untuk keempat keputusan K1 sampai K4. Analisis lag BI Rate (Q8) juga memakai 2022 sampai 2025.
+
+Data 2026 bisa dimasukkan kembali sebagai versi berikutnya setelah ada bulan overlap atau konfirmasi dari OJK. Sampai saat itu, jika perlu ditampilkan, diberi label "pemantauan sementara, belum sebanding".
